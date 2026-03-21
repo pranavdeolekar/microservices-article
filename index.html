@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Great Microservices Retreat — Pranav P Deolekar</title>
+
+<!-- Open Graph / LinkedIn Preview Card -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Great Microservices Retreat — Pranav P Deolekar" />
+<meta property="og:description" content="We spent a decade migrating to microservices. Now we're migrating back. Here's why it happened, what it cost, and how to think about architecture decisions without the hype." />
+<meta property="og:url" content="https://pranavdeolekar.github.io/microservices-article/" />
+<meta property="og:image" content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBmMWUzNTtzdG9wLW9wYWNpdHk6MSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWEwYTA0O3N0b3Atb3BhY2l0eToxIiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYWNjZW50IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNiNTMyMGE7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2UwNTUyMDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgoKICA8IS0tIEJhY2tncm91bmQgLS0+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjMwIiBmaWxsPSJ1cmwoI2JnKSIgLz4KCiAgPCEtLSBTdWJ0bGUgZ3JpZCBsaW5lcyAtLT4KICA8ZyBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNCkiIHN0cm9rZS13aWR0aD0iMSI+CiAgICA8bGluZSB4MT0iMCIgeTE9IjEwNSIgeDI9IjEyMDAiIHkyPSIxMDUiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMjEwIiB4Mj0iMTIwMCIgeTI9IjIxMCIvPgogICAgPGxpbmUgeDE9IjAiIHkxPSIzMTUiIHgyPSIxMjAwIiB5Mj0iMzE1Ii8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjQyMCIgeDI9IjEyMDAiIHkyPSI0MjAiLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iNTI1IiB4Mj0iMTIwMCIgeTI9IjUyNSIvPgogICAgPGxpbmUgeDE9IjIwMCIgeTE9IjAiIHgyPSIyMDAiIHkyPSI2MzAiLz4KICAgIDxsaW5lIHgxPSI0MDAiIHkxPSIwIiB4Mj0iNDAwIiB5Mj0iNjMwIi8+CiAgICA8bGluZSB4MT0iNjAwIiB5MT0iMCIgeDI9IjYwMCIgeTI9IjYzMCIvPgogICAgPGxpbmUgeDE9IjgwMCIgeTE9IjAiIHgyPSI4MDAiIHkyPSI2MzAiLz4KICAgIDxsaW5lIHgxPSIxMDAwIiB5MT0iMCIgeDI9IjEwMDAiIHkyPSI2MzAiLz4KICA8L2c+CgogIDwhLS0gR2xvdyBvcmIgdG9wIHJpZ2h0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDUwIiBjeT0iMTIwIiByeD0iMzIwIiByeT0iMjgwIiBmaWxsPSJyZ2JhKDE4MSw1MCwxMCwwLjEyKSIgLz4KICA8IS0tIEdsb3cgb3JiIGJvdHRvbSBsZWZ0IC0tPgogIDxlbGxpcHNlIGN4PSIxNTAiIGN5PSI1MjAiIHJ4PSIyNDAiIHJ5PSIyMDAiIGZpbGw9InJnYmEoMjYsNzcsMTQzLDAuMSkiIC8+CgogIDwhLS0gTGVmdCBhY2NlbnQgYmFyIC0tPgogIDxyZWN0IHg9IjgwIiB5PSIxNDAiIHdpZHRoPSI0IiBoZWlnaHQ9IjI2MCIgZmlsbD0idXJsKCNhY2NlbnQpIiByeD0iMiIvPgoKICA8IS0tIEtpY2tlciB0ZXh0IC0tPgogIDx0ZXh0IHg9IjEwNCIgeT0iMTY4IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjYzg3YzVlIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkFSQ0hJVEVDVFVSRSAgwrcgIEVOR0lORUVSSU5HIExFQURFUlNISVAgIMK3ICAyMDI2PC90ZXh0PgoKICA8IS0tIE1haW4gaGVhZGxpbmUgLS0+CiAgPHRleHQgeD0iMTA0IiB5PSIyNTUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCAnVGltZXMgTmV3IFJvbWFuJywgc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmNWYyZWMiIHRleHQtYW5jaG9yPSJzdGFydCI+VGhlIEdyZWF0PC90ZXh0PgogIDx0ZXh0IHg9IjEwNCIgeT0iMzM1IiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjY4IiBmb250LXdlaWdodD0iNzAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiNlODg0NWEiIHRleHQtYW5jaG9yPSJzdGFydCI+TWljcm9zZXJ2aWNlczwvdGV4dD4KICA8dGV4dCB4PSIxMDQiIHk9IjQxNSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSI2OCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2Y1ZjJlYyIgdGV4dC1hbmNob3I9InN0YXJ0Ij5SZXRyZWF0PC90ZXh0PgoKICA8IS0tIERpdmlkZXIgbGluZSAtLT4KICA8bGluZSB4MT0iMTA0IiB5MT0iNDQ1IiB4Mj0iNjgwIiB5Mj0iNDQ1IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiIHN0cm9rZS13aWR0aD0iMSIvPgoKICA8IS0tIFN1YmhlYWRpbmcgLS0+CiAgPHRleHQgeD0iMTA0IiB5PSI0ODUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZm9udC1zdHlsZT0iaXRhbGljIiBmaWxsPSIjOWZiM2NjIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPldoeSB0aGUgaW5kdXN0cnkncyBtb3N0IGNlbGVicmF0ZWQgYXJjaGl0ZWN0dXJhbCBzaGlmdDwvdGV4dD4KICA8dGV4dCB4PSIxMDQiIHk9IjUxNSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmb250LXN0eWxlPSJpdGFsaWMiIGZpbGw9IiM5ZmIzY2MiIHRleHQtYW5jaG9yPSJzdGFydCI+aXMgcXVpZXRseSByZXZlcnNpbmcg4oCUIGFuZCB3aGF0IGxlYWRlcnMgYXJlIGRvaW5nIGFib3V0IGl0LjwvdGV4dD4KCiAgPCEtLSBBdXRob3IgcGlsbCAtLT4KICA8cmVjdCB4PSIxMDQiIHk9IjU0OCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI0NiIgcng9IjIzIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDcpIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4xMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gQXZhdGFyIGNpcmNsZSAtLT4KICA8Y2lyY2xlIGN4PSIxMzIiIGN5PSI1NzEiIHI9IjE2IiBmaWxsPSJ1cmwoI2FjY2VudCkiLz4KICA8dGV4dCB4PSIxMzIiIHk9IjU3NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UEQ8L3RleHQ+CiAgPHRleHQgeD0iMTU4IiB5PSI1NjgiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2U4ZTJkOCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5QcmFuYXYgUCBEZW9sZWthcjwvdGV4dD4KICA8dGV4dCB4PSIxNTgiIHk9IjU4NSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjN2E4ZmE4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPnByYW5hdmRlb2xla2FyLmdpdGh1Yi5pbzwvdGV4dD4KCiAgPCEtLSBSaWdodCBzaWRlIHN0YXQgYm94ZXMgLS0+CiAgPHJlY3QgeD0iODIwIiB5PSIyMDAiIHdpZHRoPSIzMDAiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2U9InJnYmEoMTgxLDUwLDEwLDAuNCkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9Ijk3MCIgeT0iMjQ4IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlODg0NWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjcyJTwvdGV4dD4KICA8dGV4dCB4PSI5NzAiIHk9IjI3MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjOGZhM2JjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vZiBsZWFkZXJzIHNheSBvdmVyaGVhZCBleGNlZWRlZCBwcm9qZWN0aW9uczwvdGV4dD4KCiAgPHJlY3QgeD0iODIwIiB5PSIzMTAiIHdpZHRoPSIzMDAiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2U9InJnYmEoMTgxLDUwLDEwLDAuMykiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9Ijk3MCIgeT0iMzU4IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlODg0NWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkwJTwvdGV4dD4KICA8dGV4dCB4PSI5NzAiIHk9IjM4MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjEzIiBmaWxsPSIjOGZhM2JjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5jb3N0IGRyb3Ag4oCUIEFtYXpvbiBQcmltZSBWaWRlbzwvdGV4dD4KCiAgPHJlY3QgeD0iODIwIiB5PSI0MjAiIHdpZHRoPSIzMDAiIGhlaWdodD0iOTAiIHJ4PSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2U9InJnYmEoMTgxLDUwLDEwLDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9Ijk3MCIgeT0iNDY4IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlODg0NWEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjLigJM0w5c8L3RleHQ+CiAgPHRleHQgeD0iOTcwIiB5PSI0OTIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzhmYTNiYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aGlnaGVyIGluZnJhIGNvc3QgdnMgbW9ub2xpdGg8L3RleHQ+Cjwvc3ZnPgo=" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="Engineering Perspective" />
+<meta name="author" content="Pranav P Deolekar" />
+<meta name="description" content="We spent a decade migrating to microservices. Now we're migrating back. Here's why it happened, what it cost, and how to think about architecture decisions without the hype." />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f9f7f2;
+  --white: #ffffff;
+  --ink: #0f0e0c;
+  --ink-light: #1e1c18;
+  --muted: #3d3830;
+  --rule: #e2ddd6;
+  --accent: #b5320a;
+  --accent-pale: #fdf0eb;
+  --navy: #1c2e4a;
+  --navy-pale: #eef2f7;
+  --col-width: 680px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── READING PROGRESS ── */
+#progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: var(--accent); z-index: 999;
+  transition: width .15s ease;
+}
+
+/* ── PUBLICATION HEADER ── */
+.pub-header {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.2rem 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.pub-name {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+
+.pub-right {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .78rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+/* ── COVER ── */
+.cover {
+  background: var(--navy);
+  padding: 7vh 5vw 6vh;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 59px,
+    rgba(255,255,255,.03) 59px,
+    rgba(255,255,255,.03) 60px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 59px,
+    rgba(255,255,255,.03) 59px,
+    rgba(255,255,255,.03) 60px
+  );
+  pointer-events: none;
+}
+
+.cover-kicker {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #c87c5e;
+  margin-bottom: 2rem;
+  position: relative;
+  opacity: 0; animation: rise .6s .1s forwards;
+}
+
+.cover h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f5f2ec;
+  max-width: 780px;
+  margin: 0 auto 1.8rem;
+  letter-spacing: -.01em;
+  position: relative;
+  opacity: 0; animation: rise .7s .25s forwards;
+}
+
+.cover h1 em {
+  font-style: italic;
+  color: #e8a080;
+}
+
+.cover-deck {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #c8d4e3;
+  max-width: 560px;
+  margin: 0 auto 3rem;
+  line-height: 1.65;
+  position: relative;
+  opacity: 0; animation: rise .7s .4s forwards;
+}
+
+.cover-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 100px;
+  padding: .7rem 1.5rem .7rem .8rem;
+  position: relative;
+  opacity: 0; animation: rise .7s .55s forwards;
+}
+
+.byline-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #c87c5e, #b5320a);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: .85rem;
+  flex-shrink: 0;
+}
+
+.byline-text {
+  text-align: left;
+}
+
+.byline-name {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: .88rem;
+  color: #e8e2d8;
+  display: block;
+  line-height: 1.2;
+}
+
+.byline-meta {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .75rem;
+  color: #8fa3be;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ARTICLE BODY ── */
+.article-body {
+  max-width: var(--col-width);
+  margin: 0 auto;
+  padding: 5vh 5vw 8vh;
+}
+
+/* ── OPENING GRAF ── */
+.opening {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.18rem;
+  line-height: 1.82;
+  color: var(--ink);
+  margin: 3.5rem 0 2.5rem;
+  font-weight: 400;
+}
+
+.opening::first-letter {
+  font-family: 'Lora', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  float: left;
+  line-height: .82;
+  margin: .08em .12em 0 0;
+  color: var(--accent);
+}
+
+p {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ink-light);
+  margin-bottom: 1.4rem;
+  font-weight: 400;
+}
+
+/* ── SECTION HEADERS ── */
+.section-break {
+  margin: 4rem 0 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.section-break::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 1.4rem;
+  letter-spacing: -.01em;
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 2rem 0 1.8rem;
+  margin: 3.5rem 0;
+}
+
+.pull-quote p {
+  font-family: 'Lora', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 .8rem;
+}
+
+.pull-quote cite {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--rule);
+  margin: 3rem 0;
+  background: var(--white);
+}
+
+.stat-cell {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--rule);
+  position: relative;
+}
+
+.stat-cell:last-child { border-right: none; }
+
+.stat-cell::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 2rem; height: 2px;
+  background: var(--accent);
+}
+
+.stat-num {
+  font-family: 'Lora', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  display: block;
+  margin-bottom: .4rem;
+}
+
+.stat-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .82rem;
+  color: #2a2520;
+  line-height: 1.45;
+}
+
+/* ── CASE STUDY CARD ── */
+.case-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--navy);
+  padding: 1.8rem 2rem;
+  margin: 2rem 0;
+}
+
+.case-card-company {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: .6rem;
+}
+
+.case-card p {
+  font-size: .95rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.case-card strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ── NUMBERED LIST ── */
+.reasons-list {
+  list-style: none;
+  margin: 2rem 0;
+}
+
+.reason {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1.2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.reason.visible { opacity: 1; transform: none; }
+.reason:first-child { border-top: 1px solid var(--rule); }
+
+.reason-n {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: .5;
+  padding-top: .1rem;
+  line-height: 1;
+}
+
+.reason h3 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .4rem;
+  line-height: 1.3;
+}
+
+.reason p {
+  font-size: .95rem;
+  margin: 0;
+  line-height: 1.7;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* ── COMPARISON TABLE ── */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.5rem 0;
+  font-size: .9rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+.compare thead tr {
+  border-bottom: 2px solid var(--ink);
+}
+
+.compare th {
+  padding: .9rem 1.2rem;
+  text-align: left;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.compare th:nth-child(3) { color: var(--navy); }
+
+.compare td {
+  padding: .85rem 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: 'Source Serif 4', serif;
+  font-size: .92rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.compare tr:last-child td { border-bottom: none; }
+.compare td:first-child { font-weight: 500; font-family: 'Source Sans 3', sans-serif; color: var(--ink); font-size: .88rem; }
+
+.positive { color: #155724; font-family: 'Source Sans 3', sans-serif; font-weight: 500; }
+.negative { color: #721c24; font-family: 'Source Sans 3', sans-serif; }
+.neutral  { color: var(--muted); font-family: 'Source Sans 3', sans-serif; }
+
+/* ── DECISION BOX ── */
+.decision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+
+.decision-cell {
+  background: var(--white);
+  padding: 1.8rem;
+}
+
+.decision-cell h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.decision-cell ul {
+  list-style: none;
+  padding: 0;
+}
+
+.decision-cell li {
+  font-family: 'Source Serif 4', serif;
+  font-size: .92rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: .4rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+  border: none;
+}
+
+.decision-cell li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+/* ── CLOSING NOTE ── */
+.closing-note {
+  background: var(--navy);
+  color: #c9d3e0;
+  padding: 2.5rem 2.5rem;
+  margin: 3.5rem 0;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  position: relative;
+}
+
+.closing-note::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent);
+}
+
+/* ── ARTICLE FOOTER ── */
+.article-footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-byline {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #c87c5e, #1c2e4a);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.footer-byline-text strong {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+  margin-bottom: .25rem;
+}
+
+.footer-byline-text span {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .85rem;
+  color: #2a2520;
+}
+
+.hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 2rem;
+}
+
+.hashtag {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--navy);
+  padding: .28rem .8rem;
+  border: 1px solid #c5d0de;
+  border-radius: 2px;
+  background: var(--navy-pale);
+}
+
+.share-note {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: .82rem;
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .stat-strip { grid-template-columns: 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .decision-grid { grid-template-columns: 1fr; }
+  .compare th:nth-child(2), .compare td:nth-child(2) { display: none; }
+  .cover h1 { font-size: 2rem; }
+  .article-body { padding: 4vh 5vw 6vh; }
+  .pull-quote p { font-size: 1.15rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- STICKY HEADER -->
+<header class="pub-header">
+  <div class="pub-name">Engineering Perspective</div>
+  <div class="pub-right">8 min read &nbsp;·&nbsp; Architecture &amp; Strategy</div>
+</header>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-kicker">Architecture &nbsp;·&nbsp; Engineering Leadership &nbsp;·&nbsp; 2026</div>
+  <h1>The Great <em>Microservices</em> Retreat<br>— and What It Tells Us<br>About Engineering Maturity</h1>
+  <p class="cover-deck">Why the industry's most celebrated architectural shift is quietly reversing, and what senior leaders are doing about it.</p>
+  <div class="cover-byline">
+    <div class="byline-avatar">PD</div>
+    <div class="byline-text">
+      <span class="byline-name">Pranav P Deolekar</span>
+      <span class="byline-meta">March 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<main class="article-body">
+
+  <p class="opening">Around 2015, breaking your monolith into microservices became the mark of a serious engineering organisation. Netflix did it. Amazon did it. Every startup that wanted to be taken seriously followed suit. Today, some of those same organisations are quietly consolidating back — and the conversation has never been more honest.</p>
+
+  <p>This is not a failure story. It is a sign of an industry growing up. The microservices era produced real innovations. The error was assuming the pattern that justified them was universally correct.</p>
+
+  <!-- SECTION: ORIGINAL INTENT -->
+  <div class="section-break"><span class="section-label">The Context</span></div>
+  <h2>What Microservices Were Actually Designed to Solve</h2>
+
+  <p>Microservices were not invented by engineers trying to be clever. They were invented by large organisations trying to scale their <em>teams</em> — not just their software. At Amazon and Netflix, the pattern made complete sense. When you have fifty independent teams all deploying to the same product, you need fifty deployable units. Conway's Law is real: your system's structure mirrors your organisation's communication structure.</p>
+
+  <p>The mistake the industry made was copying the architecture without the organisational complexity that justified it. A ten-person engineering team does not have the same coordination problems as a thousand-person one. The solution they adopted was solving a problem they did not have — at significant cost.</p>
+
+  <div class="pull-quote">
+    <p>"Microservices solve organisational problems at the cost of engineering complexity. When the organisation does not need that solution, you are left holding only the cost."</p>
+    <cite>Sam Newman — Author, Building Microservices</cite>
+  </div>
+
+  <!-- SECTION: NUMBERS -->
+  <div class="section-break"><span class="section-label">The Evidence</span></div>
+  <h2>The Industry Is Paying Attention</h2>
+
+  <p>Recent surveys from Gartner and ThoughtWorks reflect a measurable shift in how organisations are rethinking distributed systems complexity.</p>
+
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <span class="stat-num">72%</span>
+      <div class="stat-label">of engineering leaders report microservices increased operational overhead beyond their projections</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">2–4×</span>
+      <div class="stat-label">higher infrastructure spend on average versus equivalent monolithic deployments at mid-scale</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">~40%</span>
+      <div class="stat-label">of teams that adopted microservices early have since partially or fully consolidated services</div>
+    </div>
+  </div>
+
+  <!-- SECTION: WHO'S DOING IT -->
+  <div class="section-break"><span class="section-label">Case Studies</span></div>
+  <h2>Real Organisations, Real Decisions</h2>
+
+  <p>This is not theoretical. Several high-profile engineering organisations have been candid about their consolidation journeys.</p>
+
+  <div class="case-card">
+    <div class="case-card-company">Amazon Prime Video — 2023</div>
+    <p>The Prime Video team published a widely-read post detailing how they migrated their distributed microservices monitoring system back to a monolith. Infrastructure costs dropped by roughly <strong>90%</strong>. Scaling improved. The post became one of the most-discussed engineering articles of that year — not because it was shocking, but because so many engineers quietly recognised the situation from their own teams.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-card-company">Segment — "Centrifuge"</div>
+    <p>Segment documented their full journey: monolith → microservices → back to a consolidated system they named Centrifuge. The distributed architecture had grown so complex that adding a new feature required coordinating changes across dozens of services. After consolidation, <strong>developer velocity recovered significantly</strong> and the team could reason about the system again.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-card-company">Stack Overflow — Still Running Strong</div>
+    <p>Stack Overflow serves millions of requests per day on a small engineering team — largely on a <strong>well-optimised monolith</strong>. They are a standing counter-argument to the assumption that scale requires decomposition. Execution quality, not architectural pattern, drives performance.</p>
+  </div>
+
+  <!-- SECTION: REASONS -->
+  <div class="section-break"><span class="section-label">The Hidden Costs</span></div>
+  <h2>Why the Costs Caught Organisations Off Guard</h2>
+
+  <p>The problems did not surface immediately. They compounded quietly over eighteen to thirty-six months, long after the architectural decision was locked in.</p>
+
+  <ol class="reasons-list">
+    <li class="reason">
+      <span class="reason-n">1</span>
+      <div>
+        <h3>Distributed complexity is not free</h3>
+        <p>A function call between modules costs nanoseconds. An HTTP call between services costs milliseconds — and can fail in eight different ways. Teams consistently underestimated how much engineering capacity would be consumed simply keeping services talking to each other reliably.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">2</span>
+      <div>
+        <h3>Observability overhead was massively underestimated</h3>
+        <p>Debugging a monolith is a stack trace. Debugging a distributed system is a detective novel. Organisations had to invest in distributed tracing, centralised logging, and service meshes just to understand what their system was doing. This was rarely budgeted upfront.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">3</span>
+      <div>
+        <h3>Infrastructure costs spiralled beyond projections</h3>
+        <p>Running forty services means forty containers, forty CI/CD pipelines, forty sets of health checks, and forty scaling configurations. Cloud costs consistently ran two to four times higher than equivalent monolithic deployments at small-to-medium scale — a delta that is company-threatening for a startup.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">4</span>
+      <div>
+        <h3>Developer experience degraded sharply</h3>
+        <p>Onboarding a new engineer to a microservices system often takes weeks. Running the full local stack may require twenty-plus services, gigabytes of RAM, and intimate knowledge of service dependencies. Iteration cycles that were minutes in a monolith became hours. Product velocity suffered.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">5</span>
+      <div>
+        <h3>Service boundaries were drawn too early</h3>
+        <p>Domain-Driven Design requires deep domain understanding. Most teams drew their service boundaries before they understood the domain well enough. The result: tightly coupled services that effectively created a distributed monolith — the worst of both worlds. Refactoring service boundaries is an order of magnitude harder than refactoring module boundaries.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">6</span>
+      <div>
+        <h3>Data consistency became a genuine production risk</h3>
+        <p>Cross-service transactions require sagas, outbox patterns, or event sourcing — legitimate solutions, but genuinely complex ones. Many teams accumulated data inconsistencies in production that were difficult to detect and even harder to remediate at scale.</p>
+      </div>
+    </li>
+    <li class="reason">
+      <span class="reason-n">7</span>
+      <div>
+        <h3>Talent requirements scaled beyond hiring capacity</h3>
+        <p>Operating microservices well requires expertise across Kubernetes, service meshes, distributed tracing, API gateways, and circuit breakers. Organisations found themselves paying premium salaries for platform engineers whose sole job was managing the complexity the architecture itself had created.</p>
+      </div>
+    </li>
+  </ol>
+
+  <!-- SECTION: COMPARISON -->
+  <div class="section-break"><span class="section-label">An Honest Assessment</span></div>
+  <h2>The Trade-offs, Clearly Stated</h2>
+
+  <p>Neither architecture is universally superior. The right choice is entirely contextual. Here is a direct comparison across dimensions that actually matter.</p>
+
+  <table class="compare">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Microservices</th>
+        <th>Modular Monolith</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Team independence</td><td class="positive">Strong deployment isolation</td><td class="neutral">Requires discipline and convention</td></tr>
+      <tr><td>Local development</td><td class="negative">Complex, slow, resource-heavy</td><td class="positive">Fast, simple, low friction</td></tr>
+      <tr><td>Infrastructure cost</td><td class="negative">2–4× higher at mid-scale</td><td class="positive">Significantly lower</td></tr>
+      <tr><td>Debugging &amp; tracing</td><td class="negative">Requires significant tooling</td><td class="positive">Stack traces, straightforward</td></tr>
+      <tr><td>Independent scaling</td><td class="positive">Per-service granularity</td><td class="neutral">Full-app (or module-level)</td></tr>
+      <tr><td>Cross-cutting transactions</td><td class="negative">Saga / outbox complexity</td><td class="positive">Native ACID, trivial</td></tr>
+      <tr><td>Engineer onboarding</td><td class="negative">Weeks</td><td class="positive">Days</td></tr>
+      <tr><td>Fault isolation</td><td class="positive">Process boundaries</td><td class="neutral">Requires careful design</td></tr>
+      <tr><td>Refactoring boundaries</td><td class="negative">Very difficult and risky</td><td class="positive">Straightforward</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION: DECISION -->
+  <div class="section-break"><span class="section-label">The Path Forward</span></div>
+  <h2>How to Think About the Decision</h2>
+
+  <p>The answer, for most organisations, is to start with a well-structured modular monolith — not a big ball of mud, but one with clean domain boundaries, enforced module interfaces, and proper separation of concerns. Design it as though modules <em>could</em> become services. Extract only when a concrete, specific problem genuinely demands it.</p>
+
+  <div class="decision-grid">
+    <div class="decision-cell">
+      <h4>Consider microservices when</h4>
+      <ul>
+        <li>You have ten or more independent teams on the same product</li>
+        <li>Components have genuinely different scaling profiles</li>
+        <li>Compliance or security mandates require process-level isolation</li>
+        <li>Your domain is well-understood and boundaries are stable</li>
+      </ul>
+    </div>
+    <div class="decision-cell">
+      <h4>Choose a modular monolith when</h4>
+      <ul>
+        <li>Your engineering team is under fifty people</li>
+        <li>You are in an early or growth phase — domains still shifting</li>
+        <li>Developer velocity is your primary constraint</li>
+        <li>Infrastructure cost is material to the business</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The question should never be framed as "monolith versus microservices." The right question is: <em>what is the simplest architecture that lets your team ship value reliably at your current scale?</em> The answer will change over time. That is expected and healthy.</p>
+
+  <!-- CLOSING -->
+  <div class="section-break"><span class="section-label">Closing Thought</span></div>
+  <h2>Architecture Decisions Have Long Tails</h2>
+
+  <p>The costs of a poor architectural choice do not show up in sprint one. They show up eighteen months later when your best engineers are spending half their time managing infrastructure complexity instead of building product features. That is a cost that rarely appears in the original proposal.</p>
+
+  <p>The microservices era produced genuine value — container orchestration, distributed tracing, API gateways, service mesh patterns. These tools are worth having in the industry. The mistake was concluding that the architectural pattern which created demand for them was the right default for every organisation at every stage.</p>
+
+  <div class="closing-note">
+    We have moved past "microservices are the future" and "monoliths are legacy." The conversation is now contextual, evidence-based, and grounded in what actually serves the team and the product. That is a more mature place to be — and it is worth saying clearly.
+  </div>
+
+  <p style="color:var(--muted); font-family:'Source Sans 3',sans-serif; font-size:.95rem; font-style:italic;">What has been your experience with this? Have you navigated a consolidation or an extraction? I would be curious to hear what drove the decision and what you learned along the way.</p>
+
+  <!-- FOOTER -->
+  <footer class="article-footer">
+    <div class="footer-byline">
+      <div class="footer-avatar">PD</div>
+      <div class="footer-byline-text">
+        <strong>Pranav P Deolekar</strong>
+      </div>
+    </div>
+
+    <div class="hashtags">
+      <span class="hashtag">#SoftwareArchitecture</span>
+      <span class="hashtag">#Microservices</span>
+      <span class="hashtag">#EngineeringLeadership</span>
+      <span class="hashtag">#SystemDesign</span>
+      <span class="hashtag">#TechStrategy</span>
+      <span class="hashtag">#SoftwareEngineering</span>
+    </div>
+
+    <p class="share-note">Share this article if it prompted a thought worth having with your team.</p>
+  </footer>
+
+</main>
+
+<script>
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const d = document.documentElement;
+    const pct = d.scrollTop / (d.scrollHeight - d.clientHeight);
+    document.getElementById('progress').style.width = (pct * 100) + '%';
+  });
+
+  // Scroll-reveal for reason items
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reason').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
