@@ -1,0 +1,73 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1e35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a0a04;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#b5320a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e05520;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Subtle grid lines -->
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+
+  <!-- Glow orb top right -->
+  <ellipse cx="1050" cy="120" rx="320" ry="280" fill="rgba(181,50,10,0.12)" />
+  <!-- Glow orb bottom left -->
+  <ellipse cx="150" cy="520" rx="240" ry="200" fill="rgba(26,77,143,0.1)" />
+
+  <!-- Left accent bar -->
+  <rect x="80" y="140" width="4" height="260" fill="url(#accent)" rx="2"/>
+
+  <!-- Kicker text -->
+  <text x="104" y="168" font-family="Georgia, serif" font-size="18" font-weight="400" letter-spacing="4" fill="#c87c5e" text-anchor="start">ARCHITECTURE  ·  ENGINEERING LEADERSHIP  ·  2026</text>
+
+  <!-- Main headline -->
+  <text x="104" y="255" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" fill="#f5f2ec" text-anchor="start">The Great</text>
+  <text x="104" y="335" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" font-style="italic" fill="#e8845a" text-anchor="start">Microservices</text>
+  <text x="104" y="415" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" fill="#f5f2ec" text-anchor="start">Retreat</text>
+
+  <!-- Divider line -->
+  <line x1="104" y1="445" x2="680" y2="445" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+  <!-- Subheading -->
+  <text x="104" y="485" font-family="Georgia, serif" font-size="22" font-weight="400" font-style="italic" fill="#9fb3cc" text-anchor="start">Why the industry's most celebrated architectural shift</text>
+  <text x="104" y="515" font-family="Georgia, serif" font-size="22" font-weight="400" font-style="italic" fill="#9fb3cc" text-anchor="start">is quietly reversing — and what leaders are doing about it.</text>
+
+  <!-- Author pill -->
+  <rect x="104" y="548" width="260" height="46" rx="23" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <!-- Avatar circle -->
+  <circle cx="132" cy="571" r="16" fill="url(#accent)"/>
+  <text x="132" y="577" font-family="Georgia, serif" font-size="13" font-weight="700" fill="white" text-anchor="middle">PD</text>
+  <text x="158" y="568" font-family="Georgia, serif" font-size="14" font-weight="600" fill="#e8e2d8" text-anchor="start">Pranav P Deolekar</text>
+  <text x="158" y="585" font-family="Georgia, serif" font-size="12" fill="#7a8fa8" text-anchor="start">pranavdeolekar.github.io</text>
+
+  <!-- Right side stat boxes -->
+  <rect x="820" y="200" width="300" height="90" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(181,50,10,0.4)" stroke-width="1"/>
+  <text x="970" y="248" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#e8845a" text-anchor="middle">72%</text>
+  <text x="970" y="272" font-family="Georgia, serif" font-size="13" fill="#8fa3bc" text-anchor="middle">of leaders say overhead exceeded projections</text>
+
+  <rect x="820" y="310" width="300" height="90" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(181,50,10,0.3)" stroke-width="1"/>
+  <text x="970" y="358" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#e8845a" text-anchor="middle">90%</text>
+  <text x="970" y="382" font-family="Georgia, serif" font-size="13" fill="#8fa3bc" text-anchor="middle">cost drop — Amazon Prime Video</text>
+
+  <rect x="820" y="420" width="300" height="90" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(181,50,10,0.2)" stroke-width="1"/>
+  <text x="970" y="468" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#e8845a" text-anchor="middle">2–4×</text>
+  <text x="970" y="492" font-family="Georgia, serif" font-size="13" fill="#8fa3bc" text-anchor="middle">higher infra cost vs monolith</text>
+</svg>
